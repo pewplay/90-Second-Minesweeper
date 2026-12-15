@@ -1,41 +1,92 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0a0f">
   <title>90-Second Minesweeper</title>
+  <script src="ui/pewplay-theme.js"></script>
+  <link rel="stylesheet" href="ui/pewplay-ui.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div id="app">
-    <div id="hud">
-      <div class="lcd" id="flags" aria-label="Flags left">20</div>
-      <button id="face" type="button" aria-label="New game">🙂</button>
-      <div class="lcd" id="timer" aria-label="Seconds left">90</div>
-    </div>
-    <div id="timebar" aria-hidden="true"><i></i></div>
-    <div id="wrap">
-      <div id="board" role="grid" aria-label="Minefield"></div>
-      <div id="dialog" class="hidden" role="dialog" aria-modal="false" aria-labelledby="dlgTitle">
-        <div class="card">
-          <div class="dlg-face" id="dlgFace">😎</div>
-          <h2 id="dlgTitle">You win!</h2>
-          <p id="dlgText"></p>
-          <p id="dlgBest" class="best"></p>
-          <div class="row">
-            <button type="button" id="dlgView" class="btn ghost">View board</button>
-            <button type="button" id="dlgNew" class="btn">New game</button>
+  <main id="app">
+    <section id="play" class="hidden" aria-label="90-Second Minesweeper game">
+      <header id="head">
+        <div class="stat" aria-label="Mines left to flag">
+          <span class="stat-label">Mines</span>
+          <span id="mines-left" class="stat-value">20</span>
+        </div>
+        <div class="stat clock" aria-label="Time left">
+          <span class="stat-label" id="clock-label">Seconds</span>
+          <span id="time-left" class="stat-value">90</span>
+        </div>
+        <div class="topbar">
+          <button id="btn-pause" class="pp-iconbtn" type="button" aria-label="Pause">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>
+          </button>
+          <button id="btn-sound" class="pp-iconbtn" type="button" aria-label="Sound on" aria-pressed="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </header>
+      <div id="clockbar" aria-hidden="true"><div id="clockfill"></div></div>
+      <p id="msg" aria-live="polite"></p>
+      <div id="board-wrap">
+        <div id="board" role="grid" aria-label="Minefield, 10 by 10 squares, 20 hidden mines"></div>
+      </div>
+      <div id="controls">
+        <button id="btn-flag" class="pp-btn ctl" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M6 4h11l-3 4 3 4H6z" fill="currentColor"/></svg>
+          Flag mode
+        </button>
+        <button id="btn-new" class="pp-btn ctl" type="button">New field</button>
+      </div>
+    </section>
+
+    <section id="start" class="pp-start" aria-labelledby="start-title">
+      <div class="pp-start-inner">
+        <header class="pp-start-head">
+          <svg class="pp-icon" viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="14" fill="#173a3a"/><g fill="#2e6f6a"><rect x="6" y="6" width="12" height="12" rx="3"/><rect x="21" y="6" width="12" height="12" rx="3"/><rect x="36" y="6" width="12" height="12" rx="3"/><rect x="6" y="21" width="12" height="12" rx="3"/><rect x="36" y="21" width="12" height="12" rx="3"/><rect x="6" y="36" width="12" height="12" rx="3"/><rect x="21" y="36" width="12" height="12" rx="3"/><rect x="36" y="36" width="12" height="12" rx="3"/></g><circle cx="27" cy="27" r="8" fill="#22252e"/><g stroke="#22252e" stroke-width="3" stroke-linecap="round"><path d="M27 14v4M27 36v4M14 27h4M36 27h4M18 18l3 3M33 33l3 3M36 18l-3 3M21 33l-3 3"/></g><circle cx="24" cy="24" r="2.4" fill="#f4f6f8"/></svg>
+          <div>
+            <h1 id="start-title" class="pp-start-title">90-Second Minesweeper</h1>
+            <p class="pp-start-lead">Twenty mines hide in a 10×10 field. Read the numbers, plant flags, beat the clock.</p>
           </div>
+        </header>
+        <div class="pp-modes">
+          <article class="pp-mode">
+            <svg class="pp-mode-art" viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="#173a3a"/><g fill="#2e6f6a"><rect x="14" y="14" width="26" height="26" rx="6"/><rect x="46" y="14" width="26" height="26" rx="6"/><rect x="14" y="46" width="26" height="26" rx="6"/><rect x="46" y="46" width="26" height="26" rx="6" fill="#e9e2cf"/></g><text x="59" y="66" font-family="system-ui,sans-serif" font-weight="800" font-size="18" fill="#2456c8" text-anchor="middle">3</text><circle cx="112" cy="45" r="24" fill="none" stroke="#f2c14e" stroke-width="6"/><path d="M112 32v13l10 7" stroke="#f2c14e" stroke-width="6" fill="none" stroke-linecap="round"/></svg>
+            <h2 class="pp-mode-title">90-Second Run</h2>
+            <p class="pp-mode-text">Clear the field or flag every mine in 90 seconds. First square is always safe.</p>
+            <button id="btn-timed" class="pp-btn primary" type="button">Start the clock</button>
+          </article>
+          <article class="pp-mode">
+            <svg class="pp-mode-art" viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="#173a3a"/><g fill="#2e6f6a"><rect x="14" y="14" width="26" height="26" rx="6"/><rect x="46" y="14" width="26" height="26" rx="6" fill="#e9e2cf"/><rect x="78" y="14" width="26" height="26" rx="6"/><rect x="14" y="46" width="26" height="26" rx="6"/><rect x="46" y="46" width="26" height="26" rx="6"/><rect x="78" y="46" width="26" height="26" rx="6" fill="#e9e2cf"/></g><text x="59" y="34" font-family="system-ui,sans-serif" font-weight="800" font-size="18" fill="#1d7a4f" text-anchor="middle">2</text><path d="M128 72V22" stroke="#f4f6f8" stroke-width="5" stroke-linecap="round"/><path d="M128 22h24l-7 9 7 9h-24z" fill="#e4572e"/></svg>
+            <h2 class="pp-mode-title">Practice</h2>
+            <p class="pp-mode-text">Same field, no clock. Learn the patterns at your own pace.</p>
+            <button id="btn-practice" class="pp-btn primary" type="button">Practice field</button>
+          </article>
+        </div>
+        <p id="record" class="pp-start-foot"></p>
+      </div>
+    </section>
+
+    <div id="overlay" class="pp-overlay hidden">
+      <div class="pp-panel" role="dialog" aria-labelledby="ov-name">
+        <div class="pp-head">
+          <svg class="pp-icon" viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="14" fill="#173a3a"/><g fill="#2e6f6a"><rect x="6" y="6" width="12" height="12" rx="3"/><rect x="21" y="6" width="12" height="12" rx="3"/><rect x="36" y="6" width="12" height="12" rx="3"/><rect x="6" y="21" width="12" height="12" rx="3"/><rect x="36" y="21" width="12" height="12" rx="3"/><rect x="6" y="36" width="12" height="12" rx="3"/><rect x="21" y="36" width="12" height="12" rx="3"/><rect x="36" y="36" width="12" height="12" rx="3"/></g><circle cx="27" cy="27" r="8" fill="#22252e"/><g stroke="#22252e" stroke-width="3" stroke-linecap="round"><path d="M27 14v4M27 36v4M14 27h4M36 27h4M18 18l3 3M33 33l3 3M36 18l-3 3M21 33l-3 3"/></g><circle cx="24" cy="24" r="2.4" fill="#f4f6f8"/></svg>
+          <div id="ov-title" class="pp-eyebrow"></div>
+          <h1 id="ov-name" class="pp-title">90-Second Minesweeper</h1>
+        </div>
+        <p id="ov-text" class="pp-text"></p>
+        <div id="actions" class="pp-actions">
+          <button id="ov-primary" class="pp-btn primary" type="button">Resume</button>
+          <button id="ov-extra" class="pp-btn hidden" type="button">New field</button>
+          <button id="ov-secondary" class="pp-btn" type="button">Main menu</button>
         </div>
       </div>
     </div>
-    <div id="tools">
-      <button type="button" id="mode" class="btn mode" aria-pressed="false">
-        <span class="ico-flag" aria-hidden="true"></span><span id="modeLabel">Flag mode: off</span>
-      </button>
-      <div id="status" aria-live="polite">Tap any square to start the clock</div>
-    </div>
-  </div>
-  <script src="script.js"></script>
+  </main>
+  <script src="game.js"></script>
 </body>
 </html>
