@@ -1,6 +1,8 @@
 /* 90-Second Minesweeper — PewPlay original.
    10x10 field, 20 mines, 90 seconds. First square always safe.
-   Reveal / flag / chord, flag mode, long-press, full keyboard play. */
+   Reveal / flag / chord, flag mode, long-press, full keyboard play.
+   Zero-bar HUD: mode panel top-left, big mines/time scoreboard top-centre
+   with the clock bar in its foot, red fullscreen + pause/sound top-right. */
 (function () {
   'use strict';
   var GAME_ID = '90-second-minesweeper';
@@ -145,6 +147,8 @@
     $('start').classList.add('hidden');
     $('play').classList.remove('hidden');
     $('btn-flag').setAttribute('aria-pressed', 'false');
+    $('hud-mode-name').textContent = mode === 'timed' ? '90-Second Run' : 'Practice';
+    $('hud-mode-sub').textContent = mode === 'timed' ? '20 mines · 10×10 field' : 'No clock · 20 mines';
     buildBoard();
     say(mode === 'timed' ? 'Tap a square to start the 90-second clock.' : 'Practice field: no clock, take your time.');
   }
@@ -374,6 +378,7 @@
   document.addEventListener('keydown', function (e) {
     var inPlay = !$('play').classList.contains('hidden');
     if (e.key === 'Escape') {
+      if (fsElement()) return; // Esc esce dal fullscreen, niente pausa
       if (overlayMode === 'pause') resumeGame();
       else if (inPlay && started && !over) pauseGame();
       return;
@@ -434,6 +439,33 @@
 
   document.addEventListener('visibilitychange', function () {
     if (document.hidden && started && !over && !paused && !$('play').classList.contains('hidden')) pauseGame();
+  });
+
+  /* ---------- fullscreen: pulsante rosso dentro il gioco, anche in menu ----------
+     Safari iPhone non ha il fullscreen degli elementi: pulsante nascosto.
+     Se la richiesta viene rifiutata (iframe senza allowfullscreen) si nasconde. */
+  var btnFs = $('btn-fullscreen');
+  function fsElement() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
+  function fsSupported() {
+    var el = document.documentElement;
+    return !!((document.fullscreenEnabled || document.webkitFullscreenEnabled) &&
+              (el.requestFullscreen || el.webkitRequestFullscreen));
+  }
+  function syncFs() { btnFs.setAttribute('aria-label', fsElement() ? 'Exit fullscreen' : 'Enter fullscreen'); }
+  if (!fsSupported()) btnFs.classList.add('hidden');
+  document.addEventListener('fullscreenchange', syncFs);
+  document.addEventListener('webkitfullscreenchange', syncFs);
+  btnFs.addEventListener('click', function () {
+    try {
+      var pr;
+      if (fsElement()) pr = document.exitFullscreen ? document.exitFullscreen() : document.webkitExitFullscreen();
+      else {
+        var el = document.documentElement;
+        pr = el.requestFullscreen ? el.requestFullscreen() : el.webkitRequestFullscreen();
+      }
+      if (pr && pr.catch) pr.catch(function () { btnFs.classList.add('hidden'); });
+    } catch (err) { btnFs.classList.add('hidden'); }
+    btnFs.blur();
   });
 
   syncSoundBtn();
