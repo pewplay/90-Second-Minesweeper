@@ -1,9 +1,10 @@
 {
   "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
   "title": "90-Second Minesweeper",
-  "description": "Clear a 10x10 field hiding 20 mines in ninety seconds: read the number clues, plant orange flags and beat the clock bar draining under the score.",
-  "about": "Ninety seconds, one hundred squares, twenty mines. That is the whole bargain of 90-Second Minesweeper: every square you open shows how many mines touch it, and from those little numbers you have to work out where the danger sits before the clock runs out. Mines left and seconds left sit big at the top centre, with the yellow clock bar draining along the foot of the scoreboard and the mode at the top left.\n\nYour first square is always safe and usually opens a clearing to think from. Empty ground spreads open on its own, flags mark the mines you have deduced, and tapping a number whose mines are all flagged sweeps its remaining neighbours open in one move. You win by opening every safe square or by flagging all twenty mines exactly; step on a mine, or let the bar run dry, and the whole field is revealed so you can see what you missed. A practice field with no clock lets you learn the patterns first.\n\nIt plays with mouse, finger or keyboard: tap to open, long-press to flag, or switch on Flag mode (it turns orange) so every tap plants a flag. Flag mode and New field sit under the field, or down the right side on a phone in landscape. The red button at the top right switches fullscreen on and off from inside the game, in the menu too. The board resizes to any screen, and your fastest clear is kept on your device.",
-  "howToPlay": "Open squares to reveal numbers: each number counts the mines touching that square, and blank areas open by themselves. The first square you pick is always safe. Flag the squares you believe hide mines (right-click, long-press, or Flag mode), and tap a finished number to open the rest of its neighbours at once. Clear every safe square, or flag all 20 mines, within 90 seconds to win; opening a mine or running out of time ends the run. Mines left and seconds left are shown big at the top centre, with the clock bar underneath them. Tap the red button at the top right for fullscreen.",
+  "seoTitle": "90-Second Minesweeper: Free Timed Mines Game",
+  "description": "90-Second Minesweeper is a free online logic game: clear a 10x10 field with 20 mines before the clock runs out, using number clues and flags.",
+  "about": "Ninety seconds, one hundred squares, twenty mines. That is the whole bargain of 90-Second Minesweeper: every square you open shows how many mines touch it, and from those little numbers you have to work out where the danger sits before the clock runs out. Mines left and seconds left sit big at the top centre, with the yellow clock bar draining along the foot of the scoreboard and the mode at the top left.\n\nYour first square is always safe and usually opens a clearing to think from. Empty ground spreads open on its own, flags mark the mines you have deduced, and tapping a number whose mines are all flagged sweeps its remaining neighbours open in one move. You win by opening every safe square or by flagging all twenty mines exactly; step on a mine, or let the bar run dry, and the whole field is revealed so you can see what you missed. A practice field with no clock lets you learn the patterns first.\n\nIt plays with mouse, finger or keyboard: tap to open, long-press to flag, or switch on Flag mode (it turns orange) so every tap plants a flag. Flag mode and New field sit under the field, or down the right side on a phone in landscape. The board resizes to any screen, and your fastest clear is kept on your device.",
+  "howToPlay": "In 90-Second Minesweeper, your goal is to clear a field of one hundred squares hiding twenty mines before the clock runs out. Open squares to reveal numbers. Each number counts the mines touching that square, and blank areas open by themselves. The first square you pick is always safe. Flag the squares you believe hide mines with a right-click, a long-press or Flag mode. Tap a number whose mines are all flagged to open the rest of its neighbours at once.\n\nTo win, open every safe square or flag exactly all 20 mines within 90 seconds. Opening a mine or running out of time ends the run, and the whole field is revealed. Mines left and seconds left are shown at the top. A practice field with no clock lets you learn the patterns first.",
   "controls": [
     {
       "action": "Open a square",
@@ -43,16 +44,23 @@
     "A 1 that touches only one covered square is pointing straight at a mine. Flag it and move on.",
     "When a number already has all its mines flagged, tap the number itself to clear its other neighbours in one go.",
     "Switch on Flag mode when a whole row of mines needs marking; it is faster than long-pressing each one.",
-    "The clock bar under the score turns orange for the last fifteen seconds: that is the moment to trust your deductions and keep moving.",
-    "On a phone, tap the red button top right for fullscreen; tap it again to come back out."
+    "The clock bar under the score turns orange for the last fifteen seconds: that is the moment to trust your deductions and keep moving."
   ],
   "faq": [
+    {
+      "question": "How do you play Minesweeper in 90 seconds?",
+      "answer": "Start by opening any square, which is always safe. Read the numbers around the cleared area, flag the squares that must be mines, and tap finished numbers to open several neighbours at once."
+    },
+    {
+      "question": "What do the numbers mean in 90-Second Minesweeper?",
+      "answer": "A number shows how many mines touch that square. Use the numbers around a covered square to decide whether it is safe to open or should be flagged."
+    },
     {
       "answer": "Yes. It is completely free in your browser, with no download and no sign-up.",
       "question": "Is 90-Second Minesweeper free to play?"
     },
     {
-      "answer": "Yes. Tap to open squares, long-press to plant a flag, or turn on Flag mode so every tap flags. The field resizes to fit portrait and landscape screens, and the red button top right gives you fullscreen where the browser supports it.",
+      "answer": "Yes. Tap to open squares, long-press to plant a flag, or turn on Flag mode so every tap flags. The field resizes to fit portrait and landscape screens.",
       "question": "Can I play it on a phone or tablet?"
     },
     {
